@@ -3,101 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CaMEL Lab | Control and Measurement Engineering Laboratory</title>
+    <title>CaMEL — Control and Measurement Engineering Laboratory</title>
+    <meta name="description" content="CaMEL - Control and Measurement Engineering Laboratory. End-to-End Solutions, System Integration, Testing & Validation, and AI Deployment.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary-blue: #0052cc;
-            --text-dark: #2d3436;
-            --bg-light: #f4f7f6;
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #24292f;
         }
-        body { 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            line-height: 1.6; 
-            color: var(--text-dark); 
-            max-width: 850px; 
-            margin: 0 auto; 
-            padding: 40px 20px; 
-            background: var(--bg-light); 
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e6ebf1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         }
-        header { 
-            border-bottom: 3px solid var(--primary-blue); 
-            padding-bottom: 20px; 
-            margin-bottom: 50px; 
+        .section-title {
+            border-left: 4px solid #0056d2;
+            padding-left: 14px;
+            color: #0056d2;
+            line-height: 1.2;
         }
-        h1 { margin: 0; font-size: 2.8em; letter-spacing: -1px; }
-        h2 { color: var(--primary-blue); border-left: 4px solid var(--primary-blue); padding-left: 15px; }
-        .tagline { font-size: 1.2em; color: #636e72; font-weight: 300; margin-top: 5px; }
-        .section { 
-            margin-bottom: 40px; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
-        }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 10px; }
-        .footer { 
-            font-size: 0.9em; 
-            color: #b2bec3; 
-            text-align: center; 
-            margin-top: 60px; 
-            border-top: 1px solid #dfe6e9;
-            padding-top: 20px;
-        }
-        .camel-emoji { font-style: normal; }
-        /* ========================================== */
-        /* 1. 【插入位置】：在 <style> 标签结束前添加按钮样式 */
-        /* ========================================== */
         .github-btn {
-        display: inline-flex;    /* 必须是 inline-flex */
-        align-items: center;     /* 让小猫和文字垂直居中对齐 */
-        justify-content: center; /* 让内容在按钮中间 */
-        background-color: #24292e; 
-        color: white !important;
-        padding: 10px 20px;
-        text-decoration: none;
-        border-radius: 6px;
-        font-weight: bold;
-        gap: 8px;                /* 图标和文字之间的间距 */
+            background-color: #24292f;
+            color: #ffffff;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
-        /* ========================================== */
+        .github-btn:hover {
+            background-color: #1b1f24;
+            transform: translateY(-1px);
+        }
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
     </style>
 </head>
-<body>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-800">
 
-<header>
-    <h1><img src="logo.png" alt="CaMEL Lab Logo" style="height: 60px; vertical-align: middle;"> CaMEL</h1>
-    <div class="tagline">Control and Measurement Engineering Laboratory</div>
-</header>
+    <!-- Toast Notification for Copy Action -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#24292f] text-white px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium opacity-0 pointer-events-none translate-y-2">
+        <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-message">Email copied to clipboard</span>
+    </div>
 
-<div class="section">
-    <h2>Mission</h2>
-    <p>CaMEL is dedicated to advancing the frontiers of <strong>high-precision measurement</strong> and <strong>robust control theory</strong>. We bridge the gap between complex mathematical modeling and reliable industrial engineering applications.</p>
-</div>
+    <!-- Main Centered Container -->
+    <main class="max-w-[900px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
-<div class="section">
-    <h2>Research Focus</h2>
-    <ul>
-        <li><strong>Advanced Control Theory:</strong> Robust control, adaptive filtering, and predictive modeling for dynamic systems.</li>
-        <li><strong>Precision Metrology:</strong> Development of high-sensitivity sensing architectures and smart signal processing.</li>
-        <li><strong>Embedded Automation:</strong> Real-time systems integration for industrial IoT and autonomous hardware.</li>
-    </ul>
-</div>
+        <!-- Header -->
+        <header class="pb-5 border-b-[3px] border-[#0052cc] mb-8 sm:mb-10">
+            <div class="flex items-center gap-4">
+                <!-- Minimalist Engineering SVG Logo -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-white border border-[#e6ebf1] shadow-sm flex items-center justify-center shrink-0">
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[#0056d2]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Subtle precision frame -->
+                        <rect x="4" y="4" width="28" height="28" rx="6" stroke-opacity="0.18"/>
+                        <!-- Control signal / measurement waveform -->
+                        <path d="M7 19h5l3-8 5 14 3.5-8L26 19h3"/>
+                        <!-- Precision node -->
+                        <circle cx="15" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+                        <circle cx="20" cy="25" r="1.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#24292f] leading-none">
+                        CaMEL
+                    </h1>
+                    <p class="text-sm sm:text-base font-light text-slate-500 mt-1.5 tracking-wide">
+                        Control and Measurement Engineering Laboratory
+                    </p>
+                </div>
+            </div>
+        </header>
 
-<div class="section">
-    <h2>Connect</h2>
-    <p>Explore our open-source projects and research code on GitHub:</p>
-    <a href="https://github.com/CaMEL-Laboratory" class="github-btn" target="_blank">
-    <svg height="20" viewBox="0 0 16 16" width="20" style="fill:white; vertical-align:middle; margin-right:8px;">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-    </svg>
-    Join us on GitHub
-</a>
-</div>
+        <!-- Content Cards Stack -->
+        <div class="space-y-6 sm:space-y-7">
 
-<div class="footer">
-    <p>&copy; 2025 CaMEL Laboratory. All Rights Reserved. <br> Powered by GitHub Pages.</p>
-</div>
+            <!-- 1. Mission Card -->
+            <section class="card p-6 sm:p-8">
+                <h2 class="section-title text-xl sm:text-2xl font-bold mb-4">
+                    Mission
+                </h2>
+                <p class="text-[15px] sm:text-base text-slate-700 leading-relaxed">
+                    CaMEL is dedicated to advancing <strong class="font-semibold text-slate-900">high-precision measurement</strong>, <strong class="font-semibold text-slate-900">robust control theory</strong>, and <strong class="font-semibold text-slate-900">applied artificial intelligence</strong>. We bridge the gap between complex mathematical modeling and reliable, production-ready industrial engineering systems.
+                </p>
+            </section>
 
+            <!-- 2. Core Capabilities Card (2x2 Grid) -->
+            <section class="card p-6 sm:p-8">
+                <h2 class="section-title text-xl sm:text-2xl font-bold mb-5">
+                    Core Capabilities
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Capability 1 -->
+                    <div class="p-4 sm:p-5 rounded-lg bg-[#f9fafc] border border-[#edf1f5]">
+                        <h3 class="text-base font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0056d2]"></span>
+                            End-to-End Solutions
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Full-lifecycle engineering from requirements analysis and system architecture to integrated mechanical, electrical, software, and control development, field deployment, and technical documentation.
+                        </p>
+                    </div>
+
+                    <!-- Capability 2 -->
+                    <div class="p-4 sm:p-5 rounded-lg bg-[#f9fafc] border border-[#edf1f5]">
+                        <h3 class="text-base font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0056d2]"></span>
+                            System Integration
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Cross-disciplinary hardware/software integration covering sensor acquisition, PCB and embedded hardware, industrial fieldbuses (CAN / Modbus / LoRa / TCP/IP), and real-time control systems.
+                        </p>
+                    </div>
+
+                    <!-- Capability 3 -->
+                    <div class="p-4 sm:p-5 rounded-lg bg-[#f9fafc] border border-[#edf1f5]">
+                        <h3 class="text-base font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0056d2]"></span>
+                            Testing &amp; Validation
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            High-precision metrology calibration, automated test platforms (LabVIEW / PXI / HIL), rigorous system-level V&amp;V protocols, and rapid fault diagnostics.
+                        </p>
+                    </div>
+
+                    <!-- Capability 4 -->
+                    <div class="p-4 sm:p-5 rounded-lg bg-[#f9fafc] border border-[#edf1f5]">
+                        <h3 class="text-base font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0056d2]"></span>
+                            AI Deployment
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Production engineering of computer vision and deep learning models (e.g., YOLOv8/v11, PyTorch), spanning environment isolation, algorithm optimization, and real-time edge or field inference.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Domains Card -->
+            <section class="card p-6 sm:p-8">
+                <h2 class="section-title text-xl sm:text-2xl font-bold mb-4">
+                    Domains
+                </h2>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-md bg-[#f0f5fc] border border-[#d6e4f7] text-sm font-medium text-[#0044a8]">
+                        Aerospace
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-md bg-[#f0f5fc] border border-[#d6e4f7] text-sm font-medium text-[#0044a8]">
+                        Maritime
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-md bg-[#f0f5fc] border border-[#d6e4f7] text-sm font-medium text-[#0044a8]">
+                        Industrial Automation
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-md bg-[#f0f5fc] border border-[#d6e4f7] text-sm font-medium text-[#0044a8]">
+                        Intelligent Transportation
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-md bg-[#f0f5fc] border border-[#d6e4f7] text-sm font-medium text-[#0044a8]">
+                        Power &amp; Utilities
+                    </span>
+                </div>
+            </section>
+
+            <!-- 4. Connect Card -->
+            <section class="card p-6 sm:p-8">
+                <h2 class="section-title text-xl sm:text-2xl font-bold mb-4">
+                    Connect
+                </h2>
+                <p class="text-[15px] sm:text-base text-slate-700 leading-relaxed mb-5">
+                    Explore our open-source projects and engineering code on GitHub, or reach out for technical collaboration and inquiries:
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- Classic GitHub Button -->
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="github-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-md text-sm font-semibold shadow-sm">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>Join us on GitHub</span>
+                    </a>
+
+                    <!-- Subtle Click-to-Copy Email Link -->
+                    <button type="button" onclick="copyEmail('Ericcaowl@gmail.com')" class="inline-flex items-center gap-2 px-3 py-2 rounded-md text-sm text-slate-600 hover:text-[#0056d2] hover:bg-blue-50/70 transition-colors cursor-pointer" title="Click to copy email address">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <span>Ericcaowl@gmail.com</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="mt-10 pt-5 border-t border-slate-200/80 text-center text-xs text-slate-400">
+            &copy; 2026 CaMEL &mdash; Control and Measurement Engineering Laboratory
+        </footer>
+
+    </main>
+
+    <script>
+        let toastTimer;
+
+        function copyEmail(email) {
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied: ' + email);
+            } catch (err) {
+                showToast('Copy failed, please copy manually');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 2200);
+        }
+    </script>
 </body>
 </html>
